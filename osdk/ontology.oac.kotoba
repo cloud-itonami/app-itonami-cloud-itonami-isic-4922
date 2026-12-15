@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4922
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.intercitycoachdispatch.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4922")
+  (:iri-base "https://itonami.cloud/ns/intercity-coach-dispatch#")
+
+  (class :intercity-coach-dispatch/CoachTrip
+    (:extends [:kotoba/Resource])
+    (:implements [:intercity-coach-dispatch/DomainGovernedArtifact])
+    (:primary-key :intercity-coach-dispatch/tripId)
+    (:required [:intercity-coach-dispatch/tripId :intercity-coach-dispatch/originStation :intercity-coach-dispatch/destinationStation :intercity-coach-dispatch/scheduledDeparture :intercity-coach-dispatch/scheduledArrival :intercity-coach-dispatch/plannedRidership :intercity-coach-dispatch/actualRidership :intercity-coach-dispatch/driverId])
+    (:invariant "A trip cannot be dispatched unless an assigned driver holds a valid fitness certification and the vehicle's operational status is active.")
+    (:meaning "governor"))
+
+  (class :intercity-coach-dispatch/VehicleFleet
+    (:extends [:kotoba/Resource])
+    (:implements [:intercity-coach-dispatch/DomainGovernedArtifact])
+    (:primary-key :intercity-coach-dispatch/vehicleId)
+    (:required [:intercity-coach-dispatch/vehicleId :intercity-coach-dispatch/vehicleType :intercity-coach-dispatch/seatingCapacity :intercity-coach-dispatch/lastMaintenanceDate :intercity-coach-dispatch/operationalStatus :intercity-coach-dispatch/mileageKm :intercity-coach-dispatch/tripId :intercity-coach-dispatch/concernId])
+    (:invariant "A vehicle with an unresolved critical safety concern must be removed from active dispatch until the concern is resolved.")
+    (:meaning "coordinator"))
+
+  (class :intercity-coach-dispatch/RouteTimetable
+    (:extends [:kotoba/Resource])
+    (:implements [:intercity-coach-dispatch/DomainGovernedArtifact])
+    (:primary-key :intercity-coach-dispatch/routeId)
+    (:required [:intercity-coach-dispatch/routeId :intercity-coach-dispatch/routeName :intercity-coach-dispatch/totalDistanceKm :intercity-coach-dispatch/estimatedDurationMin :intercity-coach-dispatch/stopCount :intercity-coach-dispatch/activeFrom :intercity-coach-dispatch/tripId])
+    (:invariant "A route timetable must have at least one stop and a positive estimated duration before activation.")
+    (:meaning "validator"))
+
+  (class :intercity-coach-dispatch/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:intercity-coach-dispatch/DomainGovernedArtifact])
+    (:primary-key :intercity-coach-dispatch/concernId)
+    (:required [:intercity-coach-dispatch/concernId :intercity-coach-dispatch/concernType :intercity-coach-dispatch/severity :intercity-coach-dispatch/reportedAt :intercity-coach-dispatch/resolvedAt :intercity-coach-dispatch/isResolved])
+    (:invariant "A driver whose fitness certification has expired within 30 days must be flagged for renewal before any new trip assignment.")
+    (:meaning "monitor"))
+
+  (class :intercity-coach-dispatch/MaintenanceProvider
+    (:extends [:kotoba/Resource])
+    (:implements [:intercity-coach-dispatch/DomainGovernedArtifact])
+    (:primary-key :intercity-coach-dispatch/providerId)
+    (:required [:intercity-coach-dispatch/providerId :intercity-coach-dispatch/providerName :intercity-coach-dispatch/serviceScope :intercity-coach-dispatch/certificationLevel :intercity-coach-dispatch/contractStart :intercity-coach-dispatch/isActive :intercity-coach-dispatch/vehicleId])
+    (:invariant "Every maintenance procurement action must be recorded with provider identity, vehicle reference, and timestamp for transparency.")
+    (:meaning "audit"))
+
+  (class :intercity-coach-dispatch/DriverRoster
+    (:extends [:kotoba/Resource])
+    (:implements [:intercity-coach-dispatch/DomainGovernedArtifact])
+    (:primary-key :intercity-coach-dispatch/driverId)
+    (:required [:intercity-coach-dispatch/driverId :intercity-coach-dispatch/driverName :intercity-coach-dispatch/licenseClass :intercity-coach-dispatch/fitnessExpiry :intercity-coach-dispatch/totalTripsCompleted :intercity-coach-dispatch/isAvailable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A driver assigned to the operator, tracked for fitness certification and trip assignment."))
+
+  (relation :intercity-coach-dispatch/tripAssignedToVehicle
+    (:from :intercity-coach-dispatch/CoachTrip)
+    (:to :intercity-coach-dispatch/VehicleFleet)
+    (:foreign-key :intercity-coach-dispatch/tripId))
+
+  (relation :intercity-coach-dispatch/tripFollowsRoute
+    (:from :intercity-coach-dispatch/CoachTrip)
+    (:to :intercity-coach-dispatch/RouteTimetable)
+    (:foreign-key :intercity-coach-dispatch/tripId))
+
+  (relation :intercity-coach-dispatch/vehicleMaintainedBy
+    (:from :intercity-coach-dispatch/VehicleFleet)
+    (:to :intercity-coach-dispatch/MaintenanceProvider)
+    (:foreign-key :intercity-coach-dispatch/vehicleId))
+
+  (relation :intercity-coach-dispatch/driverAssignedToTrip
+    (:from :intercity-coach-dispatch/DriverRoster)
+    (:to :intercity-coach-dispatch/CoachTrip)
+    (:foreign-key :intercity-coach-dispatch/driverId))
+
+  (relation :intercity-coach-dispatch/safetyConcernOnVehicle
+    (:from :intercity-coach-dispatch/SafetyConcern)
+    (:to :intercity-coach-dispatch/VehicleFleet)
+    (:foreign-key :intercity-coach-dispatch/concernId))
+
+  (action :intercity-coach-dispatch/schedule-new-trip
+    (:target :intercity-coach-dispatch/CoachTrip)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new scheduled intercity coach trip with origin, destination, and departure time."))
+
+  (action :intercity-coach-dispatch/flag-safety-concern
+    (:target :intercity-coach-dispatch/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Report a new safety concern related to vehicle defect, driver fitness, or route hazard."))
+
+  (action :intercity-coach-dispatch/assign-driver-to-trip
+    (:target :intercity-coach-dispatch/DriverRoster)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a qualified driver to a scheduled coach trip based on availability and fitness certification."))
+
+  (action :intercity-coach-dispatch/initiate-maintenance-procurement
+    (:target :intercity-coach-dispatch/MaintenanceProvider)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Request maintenance service from a registered provider for a fleet vehicle."))
+
+  (action :intercity-coach-dispatch/resolve-safety-concern
+    (:target :intercity-coach-dispatch/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a previously flagged safety concern as resolved after corrective action."))
+
+)
