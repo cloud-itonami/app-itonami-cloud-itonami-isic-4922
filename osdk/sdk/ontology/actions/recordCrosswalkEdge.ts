@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace assignDriverToTrip {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    driverId: {
-      displayName: 'DriverId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    driverName: {
-      displayName: 'DriverName';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,35 +47,41 @@ export namespace assignDriverToTrip {
       nullable: false;
       type: 'string';
     };
-    fitnessExpiry: {
-      displayName: 'FitnessExpiry';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isAvailable: {
-      displayName: 'IsAvailable';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    licenseClass: {
-      displayName: 'LicenseClass';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    totalTripsCompleted: {
-      displayName: 'TotalTripsCompleted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace assignDriverToTrip {
   };
 
   /**
-   * Assign a qualified driver to a scheduled coach trip based on availability and fitness certification.
+   * Record a verified crosswalk edge from ISIC-4922.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly driverId: ActionParam.PrimitiveType<'string'>;
-
-    readonly driverName: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fitnessExpiry: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly licenseClass: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalTripsCompleted?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace assignDriverToTrip {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign a qualified driver to a scheduled coach trip based on availability and fitness certification.
+     * Record a verified crosswalk edge from ISIC-4922.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: assignDriverToTrip.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<assignDriverToTrip.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assign a qualified driver to a scheduled coach trip based on availability and fitness certification.
+ * Record a verified crosswalk edge from ISIC-4922.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} driverId
- * @param {ActionParam.PrimitiveType<"string">} driverName
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} fitnessExpiry
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
- * @param {ActionParam.PrimitiveType<"string">} licenseClass
- * @param {ActionParam.PrimitiveType<"integer">} [totalTripsCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface assignDriverToTrip extends ActionDefinition<assignDriverToTrip.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'assignDriverToTrip';
-    description: 'Assign a qualified driver to a scheduled coach trip based on availability and fitness certification.';
-    displayName: 'Assign Driver to Trip';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-4922.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      DriverRoster: {
+      Isic4922CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: assignDriverToTrip.ParamsDefinition;
-    rid: 'ri.action.assign-driver-to-trip';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'assign-driver-to-trip';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: assignDriverToTrip.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'assignDriverToTrip';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'assign-driver-to-trip';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const assignDriverToTrip: assignDriverToTrip = {
-  apiName: 'assignDriverToTrip',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'assign-driver-to-trip',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

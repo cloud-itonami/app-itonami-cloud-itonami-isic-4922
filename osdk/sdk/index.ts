@@ -1,22 +1,16 @@
-export {
-  assignDriverToTrip,
-  flagSafetyConcern,
-  initiateMaintenanceProcurement,
-  resolveSafetyConcern,
-  scheduleNewTrip,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CoachTrip,
-  DriverRoster,
-  MaintenanceProvider,
-  RouteTimetable,
-  SafetyConcern,
-  VehicleFleet,
+  RepositoryAnchor,
+  Isic4922ConceptNode,
+  Isic4922CrosswalkEdge,
+  Isic4922Receipt,
+  Isic4922SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

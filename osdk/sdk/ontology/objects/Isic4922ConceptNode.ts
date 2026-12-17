@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleFleet } from './VehicleFleet.js';
-import type { RouteTimetable } from './RouteTimetable.js';
-import type { DriverRoster } from './DriverRoster.js';
+import type { Isic4922SchemeEntry } from './Isic4922SchemeEntry.js';
+import type { Isic4922CrosswalkEdge } from './Isic4922CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,54 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CoachTrip {
+export namespace Isic4922ConceptNode {
   export type PropertyKeys =
-    | 'actualRidership'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'destinationStation'
-    | 'driverId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originStation'
-    | 'plannedRidership'
-    | 'scheduledArrival'
-    | 'scheduledDeparture'
-    | 'tripId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedDriver: $SingleLinkAccessor<DriverRoster>;
-    readonly assignedTrips: VehicleFleet.ObjectSet;
-    readonly routeTrips: RouteTimetable.ObjectSet;
+    readonly crosswalkEdges: Isic4922CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4922SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualRidership'
+     *   display name: 'CanonicalLabel'
      */
-    readonly actualRidership: $PropType['integer'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DestinationStation'
-     */
-    readonly destinationStation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DriverId'
-     */
-    readonly driverId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,33 +91,33 @@ export namespace CoachTrip {
     /**
      *   property status: active
      *
-     *   display name: 'OriginStation'
+     *   display name: 'HierarchyDepth'
      */
-    readonly originStation: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedRidership'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedRidership: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledArrival'
+     *   display name: 'ParentConceptCode'
      */
-    readonly scheduledArrival: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDeparture'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledDeparture: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TripId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tripId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,35 +133,35 @@ export namespace CoachTrip {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CoachTrip, CoachTrip.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4922ConceptNode, Isic4922ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoachTrip.Props = keyof CoachTrip.Props,
-  > = $Osdk.Instance<CoachTrip, OPTIONS, K>;
+    K extends keyof Isic4922ConceptNode.Props = keyof Isic4922ConceptNode.Props,
+  > = $Osdk.Instance<Isic4922ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoachTrip.Props = keyof CoachTrip.Props,
+    K extends keyof Isic4922ConceptNode.Props = keyof Isic4922ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CoachTrip extends $ObjectTypeDefinition {
+export interface Isic4922ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CoachTrip';
-  primaryKeyApiName: 'tripId';
+  apiName: 'Isic4922ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CoachTrip.ObjectSet;
-    props: CoachTrip.Props;
-    linksType: CoachTrip.Links;
-    strictProps: CoachTrip.StrictProps;
-    requiredProps: 'tripId';
-    apiName: 'CoachTrip';
-    description: 'A scheduled intercity or chartered coach trip from origin to destination, carrying ridership and dispatch data.';
-    displayName: 'Coach Trip';
+    objectSet: Isic4922ConceptNode.ObjectSet;
+    props: Isic4922ConceptNode.Props;
+    linksType: Isic4922ConceptNode.Links;
+    strictProps: Isic4922ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic4922ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-4922 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,44 +169,49 @@ export interface CoachTrip extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedDriver: $ObjectMetadata.Link<DriverRoster, false>;
-      assignedTrips: $ObjectMetadata.Link<VehicleFleet, true>;
-      routeTrips: $ObjectMetadata.Link<RouteTimetable, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic4922CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4922SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tripId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualRidership'
+       *   display name: 'CanonicalLabel'
        */
-      actualRidership: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DestinationStation'
-       */
-      destinationStation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DriverId'
-       */
-      driverId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,33 +233,33 @@ export interface CoachTrip extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginStation'
+       *   display name: 'HierarchyDepth'
        */
-      originStation: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedRidership'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedRidership: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledArrival'
+       *   display name: 'ParentConceptCode'
        */
-      scheduledArrival: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDeparture'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledDeparture: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TripId'
+       *   display name: 'SchemeEntryId'
        */
-      tripId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +273,21 @@ export interface CoachTrip extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CoachTrip';
+    rid: 'ri.Isic4922ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'tripId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CoachTrip = {
+export const Isic4922ConceptNode = {
   type: 'object',
-  apiName: 'CoachTrip',
+  apiName: 'Isic4922ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tripId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CoachTrip',
+    rid: 'ri.Isic4922ConceptNode',
   },
-} satisfies CoachTrip & { internalDoNotUseMetadata: { rid: string } } as CoachTrip;
+} satisfies Isic4922ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic4922ConceptNode;
