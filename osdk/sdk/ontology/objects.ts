@@ -1,6 +1,6 @@
-export { CoachTrip } from './objects/CoachTrip.js';
-export { DriverRoster } from './objects/DriverRoster.js';
-export { MaintenanceProvider } from './objects/MaintenanceProvider.js';
-export { RouteTimetable } from './objects/RouteTimetable.js';
-export { SafetyConcern } from './objects/SafetyConcern.js';
-export { VehicleFleet } from './objects/VehicleFleet.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic4922ConceptNode } from './objects/Isic4922ConceptNode.js';
+export { Isic4922CrosswalkEdge } from './objects/Isic4922CrosswalkEdge.js';
+export { Isic4922Receipt } from './objects/Isic4922Receipt.js';
+export { Isic4922SchemeEntry } from './objects/Isic4922SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

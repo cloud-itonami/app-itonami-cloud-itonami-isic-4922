@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoachTrip } from './CoachTrip.js';
+import type { Isic4922ConceptNode } from './Isic4922ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RouteTimetable {
+export namespace Isic4922CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeFrom'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'estimatedDurationMin'
     | 'executionMode'
     | 'governanceStatus'
-    | 'routeId'
-    | 'routeName'
-    | 'stopCount'
-    | 'totalDistanceKm'
-    | 'tripId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly route: $SingleLinkAccessor<CoachTrip>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4922ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveFrom'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeFrom: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace RouteTimetable {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationMin'
+     *   display name: 'EgressPermitted'
      */
-    readonly estimatedDurationMin: $PropType['integer'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace RouteTimetable {
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'MappingRelation'
      */
-    readonly routeId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly routeName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StopCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stopCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalDistanceKm'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalDistanceKm: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TripId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly tripId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace RouteTimetable {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RouteTimetable, RouteTimetable.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4922CrosswalkEdge, Isic4922CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RouteTimetable.Props = keyof RouteTimetable.Props,
-  > = $Osdk.Instance<RouteTimetable, OPTIONS, K>;
+    K extends keyof Isic4922CrosswalkEdge.Props = keyof Isic4922CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4922CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RouteTimetable.Props = keyof RouteTimetable.Props,
+    K extends keyof Isic4922CrosswalkEdge.Props = keyof Isic4922CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RouteTimetable extends $ObjectTypeDefinition {
+export interface Isic4922CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RouteTimetable';
-  primaryKeyApiName: 'routeId';
+  apiName: 'Isic4922CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RouteTimetable.ObjectSet;
-    props: RouteTimetable.Props;
-    linksType: RouteTimetable.Links;
-    strictProps: RouteTimetable.StrictProps;
-    requiredProps: 'routeId';
-    apiName: 'RouteTimetable';
-    description: 'A defined route with its associated timetable of scheduled stops and departure intervals.';
-    displayName: 'Route Timetable';
+    objectSet: Isic4922CrosswalkEdge.ObjectSet;
+    props: Isic4922CrosswalkEdge.Props;
+    linksType: Isic4922CrosswalkEdge.Links;
+    strictProps: Isic4922CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4922CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4922 concepts to external registries.';
+    displayName: 'ISIC-4922 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface RouteTimetable extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      route: $ObjectMetadata.Link<CoachTrip, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4922ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveFrom'
+       *   display name: 'CanonicalTargetId'
        */
-      activeFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface RouteTimetable extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationMin'
+       *   display name: 'EgressPermitted'
        */
-      estimatedDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface RouteTimetable extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'MappingRelation'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteName'
+       *   display name: 'OntologyVerificationState'
        */
-      routeName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StopCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      stopCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalDistanceKm'
+       *   display name: 'TargetConceptCode'
        */
-      totalDistanceKm: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TripId'
+       *   display name: 'TargetSchemeCode'
        */
-      tripId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface RouteTimetable extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RouteTimetable';
+    rid: 'ri.Isic4922CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RouteTimetable = {
+export const Isic4922CrosswalkEdge = {
   type: 'object',
-  apiName: 'RouteTimetable',
+  apiName: 'Isic4922CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RouteTimetable',
+    rid: 'ri.Isic4922CrosswalkEdge',
   },
-} satisfies RouteTimetable & { internalDoNotUseMetadata: { rid: string } } as RouteTimetable;
+} satisfies Isic4922CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4922CrosswalkEdge;

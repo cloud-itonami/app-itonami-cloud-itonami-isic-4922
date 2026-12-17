@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoachTrip } from './CoachTrip.js';
-import type { MaintenanceProvider } from './MaintenanceProvider.js';
-import type { SafetyConcern } from './SafetyConcern.js';
+import type { Isic4922SchemeEntry } from './Isic4922SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace VehicleFleet {
+export namespace Isic4922Receipt {
   export type PropertyKeys =
-    | 'concernId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMaintenanceDate'
-    | 'mileageKm'
-    | 'operationalStatus'
-    | 'seatingCapacity'
-    | 'tripId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vehicleId'
-    | 'vehicleType';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly concernedVehicle: $SingleLinkAccessor<SafetyConcern>;
-    readonly maintainedVehicles: MaintenanceProvider.ObjectSet;
-    readonly vehicleAssignments: $SingleLinkAccessor<CoachTrip>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4922SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +70,39 @@ export namespace VehicleFleet {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MileageKm'
+     *   display name: 'ReceiptId'
      */
-    readonly mileageKm: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeatingCapacity'
+     *   display name: 'RootCid'
      */
-    readonly seatingCapacity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TripId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tripId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,47 +118,41 @@ export namespace VehicleFleet {
     /**
      *   property status: active
      *
-     *   display name: 'VehicleId'
+     *   display name: 'VerifiedAt'
      */
-    readonly vehicleId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'VehicleType'
-     */
-    readonly vehicleType: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<VehicleFleet, VehicleFleet.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4922Receipt, Isic4922Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VehicleFleet.Props = keyof VehicleFleet.Props,
-  > = $Osdk.Instance<VehicleFleet, OPTIONS, K>;
+    K extends keyof Isic4922Receipt.Props = keyof Isic4922Receipt.Props,
+  > = $Osdk.Instance<Isic4922Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VehicleFleet.Props = keyof VehicleFleet.Props,
+    K extends keyof Isic4922Receipt.Props = keyof Isic4922Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface VehicleFleet extends $ObjectTypeDefinition {
+export interface Isic4922Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'VehicleFleet';
-  primaryKeyApiName: 'vehicleId';
+  apiName: 'Isic4922Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: VehicleFleet.ObjectSet;
-    props: VehicleFleet.Props;
-    linksType: VehicleFleet.Links;
-    strictProps: VehicleFleet.StrictProps;
-    requiredProps: 'vehicleId';
-    apiName: 'VehicleFleet';
-    description: "A registered coach vehicle in the operator's fleet, tracked for maintenance and dispatch assignment.";
-    displayName: 'Vehicle Fleet';
+    objectSet: Isic4922Receipt.ObjectSet;
+    props: Isic4922Receipt.Props;
+    linksType: Isic4922Receipt.Links;
+    strictProps: Isic4922Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4922Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4922.';
+    displayName: 'ISIC-4922 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,26 +160,24 @@ export interface VehicleFleet extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concernedVehicle: $ObjectMetadata.Link<SafetyConcern, false>;
-      maintainedVehicles: $ObjectMetadata.Link<MaintenanceProvider, true>;
-      vehicleAssignments: $ObjectMetadata.Link<CoachTrip, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4922SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'vehicleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'CanonicalTargetId'
        */
-      concernId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,33 +205,39 @@ export interface VehicleFleet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MileageKm'
+       *   display name: 'ReceiptId'
        */
-      mileageKm: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeatingCapacity'
+       *   display name: 'RootCid'
        */
-      seatingCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TripId'
+       *   display name: 'SchemeEntryId'
        */
-      tripId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,31 +253,25 @@ export interface VehicleFleet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VehicleId'
+       *   display name: 'VerifiedAt'
        */
-      vehicleId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VehicleType'
-       */
-      vehicleType: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.VehicleFleet';
+    rid: 'ri.Isic4922Receipt';
     status: 'ACTIVE';
-    titleProperty: 'vehicleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const VehicleFleet = {
+export const Isic4922Receipt = {
   type: 'object',
-  apiName: 'VehicleFleet',
+  apiName: 'Isic4922Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'vehicleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.VehicleFleet',
+    rid: 'ri.Isic4922Receipt',
   },
-} satisfies VehicleFleet & { internalDoNotUseMetadata: { rid: string } } as VehicleFleet;
+} satisfies Isic4922Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4922Receipt;
